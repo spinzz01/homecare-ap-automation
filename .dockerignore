@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+.DS_Store
+data/homecare_ap.db
+data/uploads/
+data/sample_bills/

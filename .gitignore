@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local data & generated artifacts (auto-seeded on first launch)
+data/homecare_ap.db
+data/uploads/
+data/sample_bills/*.pdf
+data/sample_bills/*.csv
+
+# Secrets & environment
+.env
+.streamlit/secrets.toml
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
