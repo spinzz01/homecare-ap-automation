@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home Care AP Automation — Bill Verification &amp; Payment Workflow</title>
-  <meta name="description" content="Standalone Home Care Accounts Payable automation app built with Python, Streamlit, SQLite, pdfplumber, reportlab, and pypdfium2. 100% synthetic demo data." />
+  <meta name="description" content="Home Care Accounts Payable automation platform for bill extraction, compliance checks, human re-verification, and payment batch management. 100% synthetic demo data." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -16,7 +16,6 @@
       --border: #e2e8f0;
       --brand: #0d9488;
       --brand-dark: #0f766e;
-      --brand-soft: #ccfbf1;
       --accent: #1e40af;
       --ok-bg: #def7ec;
       --ok-ink: #03543f;
@@ -26,8 +25,6 @@
       --err-ink: #9b1c1c;
       --paid-bg: #e1effe;
       --paid-ink: #1e429f;
-      --code-bg: #0f172a;
-      --code-ink: #e2e8f0;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 30px -12px rgba(15, 23, 42, 0.14);
       --radius: 14px;
@@ -185,7 +182,7 @@
       margin-bottom: 1.35rem;
     }
     .hero-meta {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--ink-subtle);
       display: flex;
       flex-wrap: wrap;
@@ -237,7 +234,6 @@
     }
     .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
     .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .badge-err { background: var(--err-bg); color: var(--err-ink); }
     .badge-paid { background: var(--paid-bg); color: var(--paid-ink); }
 
     .kv-grid {
@@ -404,50 +400,6 @@
       color: var(--ink);
     }
 
-    /* Quick Start */
-    .deploy-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.2rem;
-    }
-    .code-wrap {
-      position: relative;
-      margin-top: 0.85rem;
-    }
-    pre {
-      margin: 0;
-      padding: 1rem 1.05rem;
-      border-radius: 12px;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-    .copy-btn {
-      position: absolute;
-      top: 0.55rem;
-      right: 0.55rem;
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 7px;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-    .steps-list {
-      margin: 0.85rem 0 1rem;
-      padding-left: 1.25rem;
-      color: var(--ink-muted);
-      font-size: 0.9rem;
-    }
-    .steps-list li { margin-bottom: 0.35rem; }
-
     /* Footer */
     footer {
       margin-top: 2rem;
@@ -463,23 +415,9 @@
       align-items: center;
       gap: 0.75rem;
     }
-    .stack-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .stack-tag {
-      font-size: 0.76rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-    }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 3rem; }
-      .deploy-grid { grid-template-columns: 1fr; }
       .nav-links .hide-mobile { display: none; }
     }
     @media (max-width: 520px) {
@@ -497,9 +435,8 @@
       </a>
       <nav class="nav-links">
         <a class="hide-mobile" href="#workflow">Workflow</a>
-        <a class="hide-mobile" href="#validation">Validation</a>
-        <a class="hide-mobile" href="#quick-start">Run &amp; Deploy</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/spinzz01/homecare-ap-automation" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="hide-mobile" href="#validation">Compliance Checks</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/spinzz01/homecare-ap-automation" target="_blank" rel="noopener">View Project</a>
       </nav>
     </div>
   </header>
@@ -507,26 +444,25 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="pill"><span class="pill-dot"></span> 100% Synthetic Demo Data &bull; Open Source</div>
+        <div class="pill"><span class="pill-dot"></span> 100% Synthetic Demo Data</div>
         <h1>Home Care Accounts Payable Automation</h1>
         <p class="hero-sub">
-          Verify Independent Provider ADL timesheets and Home Care Agency invoices end to end—from PDF extraction and automated compliance checks to side-by-side human re-verification, masked bank/W-9 profiles, and payment batch exports.
+          Verify Independent Provider ADL timesheets and Home Care Agency invoices end to end—from automated bill extraction and compliance checks to side-by-side human review, masked payee profiles, and payment batch exports.
         </p>
         <div class="cta-row">
-          <a class="btn btn-teal" href="https://share.streamlit.io/deploy?repository=spinzz01/homecare-ap-automation&amp;branch=main&amp;mainModule=app.py" target="_blank" rel="noopener">Launch on Streamlit Cloud</a>
-          <a class="btn btn-ghost" href="https://github.com/spinzz01/homecare-ap-automation" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn btn-teal" href="https://share.streamlit.io/deploy?repository=spinzz01/homecare-ap-automation&amp;branch=main&amp;mainModule=app.py" target="_blank" rel="noopener">Deploy &amp; Launch App</a>
+          <a class="btn btn-ghost" href="https://github.com/spinzz01/homecare-ap-automation" target="_blank" rel="noopener">View on GitHub</a>
         </div>
         <div class="hero-meta">
-          <span>Python &amp; Streamlit</span>
-          <span>SQLite persistence</span>
-          <span>Docker ready</span>
-          <span>Unit-tested pipeline</span>
+          <span>Independent Providers &amp; Agencies</span>
+          <span>5-ADL proof-of-service review</span>
+          <span>Masked bank &amp; W-9 profiles</span>
         </div>
       </div>
 
       <aside class="preview-card" aria-label="Interactive bill verification preview">
         <div class="preview-top">
-          <span class="preview-title">Interactive Preview &bull; Synthetic Bill</span>
+          <span class="preview-title">Interactive Preview &bull; Sample Bill</span>
           <span id="status-badge" class="badge badge-ok">AUTO_APPROVED</span>
         </div>
         <div class="preview-body">
@@ -597,17 +533,17 @@
         <article class="card">
           <div class="step-num">2</div>
           <h3>Auto-Extract Data</h3>
-          <p>Parses provider details, client ID, non-consecutive service dates, shift times, caregiver, service codes, 5-ADL tick marks, hours, rates, and totals.</p>
+          <p>Reads provider details, client ID, non-consecutive service dates, shift times, caregiver, service codes, 5-ADL tick marks, hours, rates, and totals.</p>
         </article>
         <article class="card">
           <div class="step-num">3</div>
           <h3>Auto-Validate</h3>
-          <p>Checks math, contracted rates, weekly authorization caps, duplicate/near-duplicate lines, overlapping shifts, and ADL proof-of-service.</p>
+          <p>Checks math, contracted rates, weekly authorization caps, duplicate or split lines, overlapping shifts, and ADL proof-of-service.</p>
         </article>
         <article class="card">
           <div class="step-num">4</div>
           <h3>Human Re-Verify &amp; Save</h3>
-          <p>Compare the rendered bill PDF side by side with the editable extracted table and all 5 ADL checkboxes, then commit directly to SQLite.</p>
+          <p>Review the original bill side by side with the editable extracted table and all 5 ADL checkboxes before approving and saving.</p>
         </article>
         <article class="card">
           <div class="step-num">5</div>
@@ -617,12 +553,12 @@
         <article class="card">
           <div class="step-num">6</div>
           <h3>Single Client Payment</h3>
-          <p>Select one client and bill, confirm payee details, simulate an individual payout with a confirmation reference, and download a Payment Advice PDF.</p>
+          <p>Select one client and bill, confirm payee details, record an individual simulated payout with a confirmation reference, and download a Payment Advice PDF.</p>
         </article>
         <article class="card">
           <div class="step-num">7</div>
           <h3>Batch DB &amp; Export</h3>
-          <p>Review committed records together, export grouped payment batches as CSV or Excel (<code>.xlsx</code>), and mark batches <code>PAID</code>.</p>
+          <p>View approved records together, export grouped payment batches as CSV or Excel (<code>.xlsx</code>), and mark batches <code>PAID</code>.</p>
         </article>
       </div>
     </section>
@@ -631,7 +567,7 @@
       <div class="section-head">
         <div class="eyebrow">Automated Compliance Checks</div>
         <h2>Catches billing errors before payout</h2>
-        <p>Every uploaded bill runs through rule-based checks implemented in <code>src/validator.py</code> and verified with unit tests in <code>tests/test_pipeline.py</code>.</p>
+        <p>Every submitted bill is automatically checked against contracted rates, authorizations, shift rules, and ADL proof-of-service requirements.</p>
       </div>
       <div class="rules-box">
         <div class="rule-chips">
@@ -649,52 +585,6 @@
           <span class="rule-chip">SHIFT_DURATION_MISMATCH</span>
           <span class="rule-chip">MISSING_ADL_CHECKMARKS</span>
         </div>
-      </div>
-    </section>
-
-    <section id="quick-start">
-      <div class="section-head">
-        <div class="eyebrow">Run &amp; Deploy</div>
-        <h2>Launch the live Streamlit app in minutes</h2>
-        <p>GitHub Pages hosts this static overview. To run the interactive Python/Streamlit dashboard, deploy straight from this repo on Streamlit Community Cloud or run it locally.</p>
-      </div>
-      <div class="deploy-grid">
-        <article class="card">
-          <h3>Option 1: Run Locally</h3>
-          <p>Synthetic sample bills and the SQLite database are auto-seeded on first launch.</p>
-          <div class="code-wrap">
-            <button type="button" class="copy-btn" data-copy="local-cmd">Copy</button>
-            <pre id="local-cmd">git clone https://github.com/spinzz01/homecare-ap-automation.git
-cd homecare-ap-automation
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py</pre>
-          </div>
-          <div class="code-wrap">
-            <button type="button" class="copy-btn" data-copy="test-cmd">Copy</button>
-            <pre id="test-cmd">python -m unittest discover -s tests -v</pre>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Option 2: Deploy Free on Streamlit Cloud</h3>
-          <div style="margin:0.4rem 0 1rem;">
-            <a class="btn btn-teal btn-sm" href="https://share.streamlit.io/deploy?repository=spinzz01/homecare-ap-automation&amp;branch=main&amp;mainModule=app.py" target="_blank" rel="noopener">Deploy to Streamlit (1-Click)</a>
-          </div>
-          <ol class="steps-list">
-            <li>Open <a href="https://share.streamlit.io/" target="_blank" rel="noopener"><strong>share.streamlit.io</strong></a> and sign in with GitHub.</li>
-            <li>Click <strong>Create app</strong> and choose <code>spinzz01/homecare-ap-automation</code>.</li>
-            <li>Set branch to <code>main</code> and main file path to <code>app.py</code>.</li>
-            <li>Click <strong>Deploy</strong> to get a shareable <code>*.streamlit.app</code> URL.</li>
-          </ol>
-          <p style="margin-bottom:0.65rem;">Prefer containers? A ready-to-build <code>Dockerfile</code> is included for Render, Railway, Fly.io, or Hugging Face Spaces:</p>
-          <div class="code-wrap">
-            <button type="button" class="copy-btn" data-copy="docker-cmd">Copy</button>
-            <pre id="docker-cmd">docker build -t homecare-ap-automation .
-docker run -p 8501:8501 homecare-ap-automation</pre>
-          </div>
-        </article>
       </div>
     </section>
   </main>
@@ -845,20 +735,6 @@ docker run -p 8501:8501 homecare-ap-automation</pre>
 
     tabBtns.forEach(btn => {
       btn.addEventListener("click", () => renderSample(Number(btn.dataset.sample)));
-    });
-
-    document.querySelectorAll(".copy-btn").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const text = document.getElementById(btn.dataset.copy).textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          const orig = btn.textContent;
-          btn.textContent = "Copied!";
-          setTimeout(() => (btn.textContent = orig), 1400);
-        } catch {
-          btn.textContent = "Select & Copy";
-        }
-      });
     });
   </script>
 </body>
